@@ -207,7 +207,9 @@ def check():
 def serve(args):
     if args.host != HOST:
         raise SystemExit("This service listens only on 127.0.0.1")
-    with serve_staff(args.db, args.port) as server:
+    from swaps.config import load_config
+    config = load_config()
+    with serve_staff(args.db, args.port, swap_config=config) as server:
         class ReadyHandler(server.RequestHandlerClass):
             def get(self, connection, parts, body):
                 if parts == ("health",):

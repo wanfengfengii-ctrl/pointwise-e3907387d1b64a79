@@ -56,8 +56,12 @@ python3 -B -m press.server serve --desk B --db desk-b.sqlite --port 8102
 | 桌端 | `GET /intakes/{order_id}` | 返回本桌已实收副联。 |
 | 桌端 | `GET /options/{order_id}` | 返回 `order_id`、`desk`、`options`，以及 `placement`。尚未压合时 `placement` 为 `null`，压合后为原票正文。 |
 | 桌端 | `POST /placements` | `order_id`、`option_id`、`submission_id`。返回实贴原票，正文中的 `option` 为实际所选项。 |
-| 馆务 | `POST /finish` | `order_id` 和 `tickets`，其中 `tickets` 是原票数组。空数组可查该单收件状态。待件返回 `status: pending`、`received` 和 `missing`。齐件相配返回 `status: finished`、`frame_id`、`order_id`、`edition_id`、按桌索引的 `tickets` 和 `placements`。 |
+| 馆务 | `POST /finish` | `order_id` 和 `tickets`，其中 `tickets` 是原票数组。空数组可查该单收件状态。待件返回 `status: pending`、`received` 和 `missing`。齐件相配返回 `status: finished`、`frame_id`、`order_id`、`edition_id`、按桌索引的 `tickets` 和 `placements`。参加联签且结局未明的原单返回 202，已被联签使用的原单返回 409。 |
 | 馆务 | `GET /finished/{frame_id}` | 返回冻结成品和原票。 |
+| 馆务 | `POST /swaps` | 换框联签入口，仅在配置对馆后可用。交 `swap_id` 和 `members`，详见 SWAPS.md。成立返回 200 成组 `frames`，欠馆间依据返回 202 `pending`，撤办返回 `cancelled`。 |
+| 馆务 | `GET /swaps/{swap_id}` | 查询联签件，不推进办理。未知号 404。 |
+| 馆务 | `POST /swaps/{swap_id}/cancel` | 交空对象申请撤办；已成立的联签返回 409。 |
+| 馆务 | `POST /swap-peers/prepare`、`/commit`、`/cancel` | 两馆之间的内部联调入口，由受理馆经 HTTP 调用，携带对馆号。课堂人员不直接使用。 |
 
 `invalid_input`、`invalid_dimensions`、`invalid_trials`、`invalid_requirements`、`invalid_copy`、`invalid_ticket` 和 `wrong_desk` 为输入拒绝。未找到的冻结版、场次、练习卡、签单、实收或成品使用 404。无解使用 409 `no_safe_choices`。复用签发或压合编号换参使用 409 `request_conflict` 或 `submission_conflict`。错单原票、冲突件或第二次正式压合拒绝且保留原记录。无授权项使用 403 `choice_not_authorized`，本次不留实贴或原票。齐件后实际关系不相配使用 409 `incompatible_pair`，保存已核实来源的实收原票，无成品。
 

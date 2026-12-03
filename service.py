@@ -139,7 +139,10 @@ class JsonHandler(BaseHTTPRequestHandler):
             self.log_error('Database operation failed: %s', error)
             self.send_json(503, {'error': 'database_unavailable', 'message': 'Database operation failed'})
         else:
-            self.send_json(200, result)
+            if isinstance(result, tuple):
+                self.send_json(result[0], result[1])
+            else:
+                self.send_json(200, result)
 
     def read_json(self):
         if self.headers.get_content_type() != 'application/json':
