@@ -1,0 +1,26 @@
+{
+  "frame": {"name": "周末角框", "edge_mm": 12},
+  "strips": {
+    "A": {
+      "name": "蓝纹纸",
+      "width_mm": 9,
+      "options": [
+        {"id": "left", "category": "ordinary", "mm": 5},
+        {"id": "right", "category": "reinforced", "mm": 6}
+      ]
+    },
+    "B": {
+      "name": "灰纹纸",
+      "width_mm": 8,
+      "options": [
+        {"id": "left", "category": "standard", "mm": 6},
+        {"id": "right", "category": "standard", "mm": 5}
+      ]
+    }
+  },
+  "trials": [
+    [{"desk": "A", "option_id": "left"}, {"desk": "B", "option_id": "left"}],
+    [{"desk": "A", "option_id": "left"}, {"desk": "B", "option_id": "right"}],
+    [{"desk": "A", "option_id": "right"}, {"desk": "B", "option_id": "right"}]
+  ]
+}

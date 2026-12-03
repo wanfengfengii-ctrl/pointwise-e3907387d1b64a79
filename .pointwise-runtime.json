@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "api",
+  "setup": [],
+  "start": ["python3", "-B", "swap_lab.py", "serve", "--host", "${POINTWISE_HOST}", "--port", "${POINTWISE_PORT}", "--db", "classroom.sqlite"],
+  "readiness_path": "/health",
+  "verify": ["python3", "-B", "check_project.py"],
+  "demo": ["python3", "-B", "demo.py"]
+}
